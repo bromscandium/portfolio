@@ -95,6 +95,7 @@ export const COMMANDS: CommandSpec[] = [
   { name: 'l', usage: '', hidden: true },
   { name: 'la', usage: '', hidden: true },
   { name: 'll', usage: '', hidden: true },
+  { name: 'hex', usage: '', hidden: true},
 ];
 
 export const COMMAND_NAMES = COMMANDS.filter((c) => !c.hidden).map((c) => c.name);
