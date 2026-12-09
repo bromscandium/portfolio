@@ -3,6 +3,7 @@ import { education, experience, hackathons, portfolio, PROJECT_COUNT, skillMap }
 import { mailto, projectPath } from '../helpers';
 import { JOB_COPY, PROJECT_DESC, slugify } from '../i18n';
 import { ACCENTS, BRANCH_TO_MODE, isAccent, isTheme, MODE_META, MODES, THEMES } from '../modes';
+import { readLS, STORAGE_KEYS } from '../storage';
 import { NEOFETCH } from './constants';
 import { children, displayPwd, resolvePath } from './fs';
 import { COMMANDS, findCommand } from './registry';
@@ -34,7 +35,7 @@ const pacman = (flags: string[]): CmdLine[] => {
     ok('resolving dependencies...', 'muted'),
     ok('looking for conflicting packages...', 'muted'),
     ok(''),
-    ok('Packages (1) yaroslav-skills-4.0-1  ->  4.1-1'),
+    ok('Packages (1) yaroslav-skills-5.4.0  ->  5.4.1'),
     ok(''),
     ok('(1/1) upgrading yaroslav-skills   [########################] 100%', 'green'),
     ok(':: run `git log` to see what actually changed.', 'yellow'),
@@ -76,6 +77,35 @@ export const runCommand = (raw: string, ctx: CmdContext): CmdLine[] => {
   }
 
   switch (cmd) {
+    case 'hex': {
+      const ac: string | null = readLS(STORAGE_KEYS.accent);
+      const th: string | null = readLS(STORAGE_KEYS.theme);
+
+      let ac2 = '';
+      let th2 = '';
+
+      if (ac?.localeCompare('default') == 0) {
+        ac2 = ac2.concat('#ff0000\n#00ff00\n#0000ff\n#ffff00\n#ff00ff\n#00ffff\n#ffffff\n#000000\n#808080\n#c0c0c0');
+      } else if (ac?.localeCompare('red') == 0) {
+        ac2 = ac2.concat('#ff0000\n#cc0000\n#990000\n#660000\n#330000\n#ff6666\n#ff9999\n#ffcccc\n#ffe6e6\n#fff2f2');
+      } else if (ac?.localeCompare('cyan') == 0) {
+        ac2 = ac2.concat('#00ffff\n#00cccc\n#009999\n#006666\n#003333\n#66ffff\n#99ffff\n#ccffff\n#e6ffff\n#f2ffff');
+      } else if (ac?.localeCompare('blue') == 0) {
+        ac2 = ac2.concat('#0000ff\n#0000cc\n#000099\n#000066\n#000033\n#6666ff\n#9999ff\n#ccccff\n#e6e6ff\n#f2f2ff');
+      }
+
+      if (th?.localeCompare('dark') == 0) {
+        th2 = th2.concat('#1a1a1a\n#2b2b2b\n#3c3c3c\n#4d4d4d\n#5e5e5e\n#6f6f6f\n#808080\n#919191\n#a2a2a2\n#b3b3b3');
+      } else if (th?.localeCompare('light') == 0) {
+        th2 = th2.concat('#f5f5f5\n#e6e6e6\n#d7d7d7\n#c8c8c8\n#b9b9b9\n#aaaaaa\n#9b9b9b\n#8c8c8c\n#7d7d7d\n#6e6e6e');
+      }
+
+      if (th2 === '' || ac2 === '') {
+        return [ok('No hex colors found :(', 'muted')];
+      }
+
+      return [ok(`Current hex colors of website\nTheme:\n${ac2}\n\nAccent:\n${th2}`, 'muted')];
+    }
     case 'help': {
       if (arg) {
         const spec = findCommand(args[0]);
