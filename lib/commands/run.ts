@@ -81,11 +81,8 @@ export const runCommand = (raw: string, ctx: CmdContext): CmdLine[] => {
       const ac: string | null = readLS(STORAGE_KEYS.accent);
       const th: string | null = readLS(STORAGE_KEYS.theme);
 
-      console.log(ac, th);
-
       let ac2 = '';
       let th2 = '';
-
 
       if (ac?.localeCompare('default') == 0) {
         ac2 = ac2.concat('#ff0000\n#00ff00\n#0000ff\n#ffff00\n#ff00ff\n#00ffff\n#ffffff\n#000000\n#808080\n#c0c0c0');
@@ -101,6 +98,10 @@ export const runCommand = (raw: string, ctx: CmdContext): CmdLine[] => {
         th2 = th2.concat('#1a1a1a\n#2b2b2b\n#3c3c3c\n#4d4d4d\n#5e5e5e\n#6f6f6f\n#808080\n#919191\n#a2a2a2\n#b3b3b3');
       } else if (th?.localeCompare('light') == 0) {
         th2 = th2.concat('#f5f5f5\n#e6e6e6\n#d7d7d7\n#c8c8c8\n#b9b9b9\n#aaaaaa\n#9b9b9b\n#8c8c8c\n#7d7d7d\n#6e6e6e');
+      }
+
+      if (th2 === '' || ac2 === '') {
+        return [ok('No hex colors found :(', 'muted')];
       }
 
       return [ok(`Current hex colors of website\nTheme:\n${ac2}\n\nAccent:\n${th2}`, 'muted')];
