@@ -1,26 +1,36 @@
 # Yaroslav Yeromenko
 
-**Full-Stack Engineer** · Prague, Czech Republic · Remote
+**Full-Stack Engineer** · Prague, Czech Republic | Remote
 
 [kkmshbiu@protonmail.com](mailto:kkmshbiu@protonmail.com) · [github.com/bromscandium](https://github.com/bromscandium) · [linkedin.com/in/yaroslav-yeromenko](https://www.linkedin.com/in/yaroslav-yeromenko/)
 
-`4+ yrs experience · 19 projects · 10+ hackathons`
+`4+ yrs experience · 20 projects · 10+ hackathons`
 
 ---
 
 ## Summary
 
-Full-Stack Engineer with 4+ years building and optimizing scalable web applications across **B2B E-commerce** and **NGO** domains.
+Full-Stack Engineer building and optimizing scalable, data-intensive web applications using React, Next.js, Python, and FastAPI. Proven track record across B2B E-commerce and NGO domains, bridging reactive frontend architectures with high-performance backend services, CI/CD pipelines, and cloud infrastructure. Skilled in production system diagnostics, database optimization, and shipping resilient, high-impact digital products
 
-- **Frontend** — JavaScript/TypeScript with React and Next.js: responsive multi-language UIs, real-time analytics dashboards, and dynamic workflows with Redux Toolkit and MUI.
-- **Backend** — modular services in Python with FastAPI and Django: REST and GraphQL APIs, WebSockets, and async task queues with ARQ, Celery and Redis. PostgreSQL (TimescaleDB, pgvector), Redis, MariaDB, SQLite; SQLAlchemy, Alembic, Tortoise ORM.
-- **DevOps** — full lifecycle: Docker, GitHub Actions CI/CD, automated AWS deployments, and production diagnostics with Grafana, Sentry, Redash and CloudWatch.
-- **On the side** — LLM systems (RAG, QLoRA fine-tuning, pgvector) and framework-level tooling.
+## Skills
+
+- **Languages & Frameworks:** JS/TS, React, Next.js, Node.js, Python (FastAPI, Django), PyTorch
+- **Databases & Caching:** PostgreSQL (TimescaleDB, pgvector), Redis, MariaDB, SQLite
+- **Backend, APIs & Messaging:** REST APIs, GraphQL, WebSockets, OAuth 2.0, ARQ, Celery
+- **Libraries & ORMs:** SQLAlchemy, Alembic, Tortoise ORM, Redux, Tailwind CSS, shadcn/ui
+- **Observability & Operations:** Grafana, Sentry, Redash, Rootly, Intercom, Jira, Confluence
+- **AI & LLM Tools:** RAG, QLoRA Fine-tuning, Ollama, Claude Code, Antigravity
+- **Tools & DevOps:** Linux, Docker, AWS (S3, CloudWatch, SQS), CI/CD (GitHub Actions), Git
+- **Runtimes & Package Managers:** Bun, uv, Poetry
+- **Testing:** Pytest, Jest
+
+
 
 ## Experience
 
 ### Software Support Engineer — UVIK Software · Remote
-*Jun 2026 — Present*
+*Jun 2026 — Nov 2026*
+Delivered technical system diagnostics, production issue resolution, internal tooling, and AI-assisted support workflows for a B2B E-commerce platform.
 
 ### Full-Stack Engineer — Self-employed & Open Source · Remote
 *May 2025 — Present*
@@ -41,21 +51,7 @@ Built and maintained the [Promote Ukraine portal](https://www.promoteukraine.org
 | Czech Technical University in Prague (FIT) | MSc Applied Computer Science — Software Engineering | 2026 — 2028 |
 | Technical University of Košice (FEI) | BSc Computer Science | 2023 — 2026 |
 | IT STEP Academy | Professional Certificate, Software Development | 2019 — 2022 |
-| Medical Lyceum | High School, Physics & Mathematics | 2022 — 2023 |
-
-## Skills
-
-- **Frontend** — JavaScript / TypeScript, React, Next.js, Node.js, Redux, Tailwind CSS / shadcn/ui
-- **Backend** — Python, FastAPI, Django, REST API, GraphQL, WebSockets, OAuth 2.0, ARQ / Celery
-- **Data** — PostgreSQL (TimescaleDB, pgvector), Redis, MariaDB, SQLite, SQLAlchemy / Alembic, Tortoise ORM
-- **AI** — PyTorch, RAG, QLoRA fine-tuning, Ollama
-- **DevOps** — Linux, Docker, AWS (S3, CloudWatch, SQS), CI/CD (GitHub Actions), Git, Bun / uv / Poetry, Grafana / Sentry / Redash
-- **Testing** — Pytest, Jest
 
 ## Languages
 
-Ukrainian (Native) · English (B2) · Slovak (B2) · Czech (B1)
-
----
-
-*This page mirrors the "human-being" view of [bromscandium.com](https://bromscandium.com). Prefer a terminal? Type `whoami --verbose`.*
+English (C1) | Ukrainian (Native) | Slovak (B2) | Czech (B1)
