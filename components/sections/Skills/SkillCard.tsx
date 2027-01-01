@@ -1,4 +1,5 @@
 import { useHuman, useStrings } from '@/hooks/useStrings';
+import { SEPARATOR } from '@/lib/config';
 import { memOf, pidFor, tokensFor } from '@/lib/data';
 import type { SkillRegion } from '@/lib/types';
 import { useEffect, useState } from 'react';
@@ -36,7 +37,8 @@ const ProcRow = ({
           <div className="overflow-hidden">
             <div className="flex flex-col gap-0.5 pb-1 pl-6 pt-1 text-[10px] leading-[1.6] text-fg-8">
               <div>
-                pid <span className="tabular-nums text-fg-5">{pidFor(name)}</span> · cpu <span className="tabular-nums text-orange">{cpu.toFixed(1)}%</span> ·
+                pid <span className="tabular-nums text-fg-5">{pidFor(name)}</span> {SEPARATOR} cpu{' '}
+                <span className="tabular-nums text-orange">{cpu.toFixed(1)}%</span> {SEPARATOR}
                 mem <span className="tabular-nums text-fg-5">{mem}MiB</span>
               </div>
               {tokens.map((tk, i) => (
@@ -73,7 +75,6 @@ export const SkillCard = ({ region }: { region: SkillRegion }) => {
   return (
     <div className={`overflow-hidden rounded-window border border-line-2 bg-panel-0 transition-colors ${human ? '' : 'hover:border-orange/50'}`}>
       <div className="flex items-center gap-2.5 border-b border-line-2 bg-panel-4 px-4 py-3">
-        <span className="h-2 w-2 shrink-0 rounded-full bg-green-dot" />
         {!human && <span className="shrink-0 text-[11px] text-ghost">{region.cid}</span>}
         <span className="min-w-0 truncate text-[12px] text-cyan-img">{strings.regionName(region.region)}</span>
         <span className="ml-auto shrink-0 text-[11px] text-green">{strings.regionStatus(maxY)}</span>
@@ -95,15 +96,14 @@ export const SkillCard = ({ region }: { region: SkillRegion }) => {
             <span>
               CPU <span className="tabular-nums text-orange">{totalCpu.toFixed(1)}%</span>
             </span>
-            <span className="text-fg-10">·</span>
+            <span className="text-fg-10">{SEPARATOR}</span>
             <span>
               MEM <span className="tabular-nums text-fg-5">{totalMem}MiB</span>
             </span>
-            <span className="text-fg-10">·</span>
+            <span className="text-fg-10">{SEPARATOR}</span>
             <span>
               NAMES <span className="text-fg-5">{slug}_1</span>
             </span>
-            <span className="ml-auto text-fg-9">click a process</span>
           </div>
         )}
       </div>

@@ -1,4 +1,4 @@
-import { SHELL } from '@/lib/config';
+import { SEPARATOR, SHELL } from '@/lib/config';
 import { useEffect, useState } from 'react';
 
 const useClock = () => {
@@ -69,7 +69,7 @@ export const StatusBar = ({
         >
           {viewValue}
         </button>
-        <span className="mx-2 text-fg-10">·</span>
+        <span className="mx-2 text-fg-10">{SEPARATOR}</span>
         <button
           onClick={onLangClick}
           onMouseEnter={onLangEnter}
@@ -80,7 +80,7 @@ export const StatusBar = ({
         >
           {langValue}
         </button>
-        <span className="mx-2 text-fg-10">·</span>
+        <span className="mx-2 text-fg-10">{SEPARATOR}</span>
         <button
           onClick={onThemeClick}
           onMouseEnter={onThemeEnter}
@@ -91,8 +91,14 @@ export const StatusBar = ({
         >
           {themeValue}
         </button>
-        <span className="hidden sm:inline">&nbsp;· Arch · {SHELL} · spaceship</span>
-        {clock && <span className="ml-2 hidden text-fg-8 tabular-nums sm:inline">· {clock}</span>}
+        <span className="hidden sm:inline">
+          &nbsp;{SEPARATOR} Arch {SEPARATOR} {SHELL} {SEPARATOR} spaceship
+        </span>
+        {clock && (
+          <span className="ml-2 hidden text-fg-8 tabular-nums sm:inline">
+            {SEPARATOR} {clock}
+          </span>
+        )}
       </span>
     </div>
   );

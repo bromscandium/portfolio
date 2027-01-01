@@ -2,6 +2,13 @@ export const TERMINAL_ROOT = '~/portfolio';
 
 export const SHELL = 'zsh';
 
+export const SEPARATOR = '|';
+
+export const LOCATION = {
+  en: `Prague, Czech Republic ${SEPARATOR} Remote`,
+  uk: `Прага, Чехія ${SEPARATOR} Remote`,
+} as const;
+
 export const GITHUB_USER = 'bromscandium';
 
 export const HOST = 'bromscandium.com';
@@ -22,7 +29,7 @@ export const MACHINE = {
 };
 
 export const LINKS = {
-  email: 'mailto:kkmshbiu@protonmail.com',
+  email: 'mailto:yy@bromscandium.com',
   github: `https://github.com/${GITHUB_USER}`,
   linkedin: 'https://www.linkedin.com/in/yaroslav-yeromenko/',
 };

@@ -1,3 +1,4 @@
+import { LOCATION } from '../config';
 import type { InfoItem } from '../types';
 
 export const about = {
@@ -8,8 +9,8 @@ export const about = {
   ],
   info: [
     { label: 'Name:', value: 'Yaroslav Yeromenko' },
-    { label: 'Email:', value: 'kkmshbiu@protonmail.com', link: 'mailto:kkmshbiu@protonmail.com' },
-    { label: 'Location:', value: 'Prague, Czech Republic · Remote' },
-    { label: 'Languages:', value: 'Ukrainian (Native) | English (B2) | Slovak (B2) | Czech (B1)' },
+    { label: 'Email:', value: 'yy@bromscandium.com', link: 'mailto:yy@bromscandium.com' },
+    { label: 'Location:', value: LOCATION.en },
+    { label: 'Languages:', value: 'Ukrainian (Native) | English (C1) | Slovak (B2) | Czech (B1)' },
   ] as InfoItem[],
 };

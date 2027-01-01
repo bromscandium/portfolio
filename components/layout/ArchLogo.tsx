@@ -52,6 +52,7 @@ const Overlay = ({
     let phase: 'flying' | 'shatter' | 'dying' = 'flying';
     let x = homeX;
     let t = 0;
+    let lastTs = 0;
     let deathStart = 0;
     let particles: Particle[] = [];
     let raf = 0;
@@ -75,14 +76,16 @@ const Overlay = ({
       phase = 'shatter';
     };
 
-    const frame = () => {
+    const frame = (ts: number) => {
+      const dt = lastTs ? Math.min((ts - lastTs) / 16.6667, 3) : 1;
+      lastTs = ts;
       ctx.clearRect(0, 0, W, H);
       ctx.font = font;
-      t++;
+      t += dt;
 
       if (phase === 'flying') {
         const dir = hoverRef.current ? 1 : -1;
-        x += dir === 1 ? 1 : -1.75;
+        x += (dir === 1 ? 1 : -1.75) * dt;
         const grad = ctx.createLinearGradient(x, 0, x + totalW, 0);
         grad.addColorStop(0, ORANGE);
         grad.addColorStop(1, CYAN);
@@ -103,9 +106,9 @@ const Overlay = ({
       } else if (phase === 'shatter') {
         for (const p of particles) {
           if (!p.settled) {
-            p.vy += 0.14;
-            p.x += p.vx;
-            p.y += p.vy;
+            p.vy += 0.14 * dt;
+            p.x += p.vx * dt;
+            p.y += p.vy * dt;
             if (p.y >= floorY) {
               p.y = floorY;
               p.settled = true;
@@ -134,7 +137,7 @@ const Overlay = ({
     return () => cancelAnimationFrame(raf);
   }, [iconRef, hoverRef, onDone]);
 
-  return <canvas ref={canvasRef} className="pointer-events-none fixed inset-0 z-[400]" />;
+  return <canvas ref={canvasRef} className="pointer-events-none fixed inset-0 z-[400] h-full w-full" />;
 };
 
 export const ArchLogo = () => {

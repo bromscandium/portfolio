@@ -1,5 +1,4 @@
 import type { Combo } from '@/lib/i18n';
-import { MODE_META, splitCombo } from '@/lib/modes';
 import { useState } from 'react';
 
 interface Props {
@@ -70,7 +69,6 @@ export const Tab = ({ combo, active, label, isLast, onSelect, onConfirmClose, on
         pointerEvents: closing ? 'none' : undefined,
       }}
     >
-      <span className="text-orange">{MODE_META[splitCombo(combo)[0]].icon}</span>
       <span className="truncate" style={{ animation: closing ? undefined : 'tabLabelIn .32s ease .1s both' }}>
         {label}
       </span>

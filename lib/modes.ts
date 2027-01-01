@@ -24,15 +24,15 @@ export const MODE_META: Record<Mode, ModeMeta> = {
     icon: '❯',
     branch: 'developer',
     primary: true,
-    label: { en: 'developer', uk: 'розробник' },
+    label: { en: 'console', uk: 'консоль' },
     desc: { en: 'full terminal UI — commands, containers, git log', uk: 'повний термінал — команди, контейнери, git log' },
   },
   human: {
     icon: '✦',
     branch: 'human-being',
     primary: false,
-    label: { en: 'human-being', uk: 'людина' },
-    desc: { en: 'plain language, no commands — same content', uk: 'проста мова, без команд — той самий контент' },
+    label: { en: 'standard', uk: 'стандарт' },
+    desc: { en: 'clean layout, no commands — same content', uk: 'звичайний вигляд, без команд — той самий контент' },
   },
 };
 
@@ -42,7 +42,7 @@ export const BRANCH_TO_MODE: Record<string, Mode> = MODES.reduce(
     acc[MODE_META[m].branch] = m;
     return acc;
   },
-  { develop: 'dev', dev: 'dev', main: 'human', master: 'human', human: 'human' } as Record<string, Mode>,
+  { develop: 'dev', dev: 'dev', console: 'dev', main: 'human', master: 'human', human: 'human', standard: 'human' } as Record<string, Mode>,
 );
 
 export const splitCombo = (c: Combo): [Mode, Lang] => c.split('-') as [Mode, Lang];

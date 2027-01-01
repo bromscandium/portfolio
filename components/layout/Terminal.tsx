@@ -8,7 +8,7 @@ import { byCategory, openUrl } from '@/lib/helpers';
 import { comboLabel, getStrings, type Combo } from '@/lib/i18n';
 import { splitCombo } from '@/lib/modes';
 import { CMD, EXPAND_DELAY, setScrollEl, setSectionEl, useTerminal } from '@/store/terminal';
-import { useEffect, useMemo } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { BootLoader } from './BootLoader';
 import { BootUnloader } from './BootUnloader';
 import { CommandLine } from './CommandLine';
@@ -21,6 +21,7 @@ import { CloseConfirm, CommandPalette, HelpOverlay, ProfilePicker, ProjectModal 
 export const Terminal = () => {
   useTerminalEffects();
   const t = useTerminal();
+  const [sidebarOpen, setSidebarOpen] = useState(true);
 
   const human = t.mode === 'human';
   const s = useMemo(() => getStrings(t.mode, t.lang), [t.mode, t.lang]);
@@ -77,7 +78,7 @@ export const Terminal = () => {
         onOpenPalette={t.openPalette}
       />
 
-      <Sidebar navRoot={s.navRoot} names={s.navNames} active={t.active} onNav={t.goTo} />
+      <Sidebar navRoot={s.navRoot} names={s.navNames} active={t.active} open={sidebarOpen} onToggle={() => setSidebarOpen((v) => !v)} onNav={t.goTo} />
 
       <div className="fixed inset-x-0 top-9.5 z-[90] flex gap-1 overflow-x-auto border-b border-line-1 bg-bg px-3 py-1.5 md:hidden">
         {s.navNames.map((n, i) => (
@@ -122,7 +123,7 @@ export const Terminal = () => {
 
       <main
         ref={setScrollEl}
-        className={`fixed inset-x-0 top-19 md:left-55 md:top-9.5 ${scrollLocked ? 'overflow-hidden' : 'overflow-x-hidden overflow-y-auto'}`}
+        className={`fixed inset-x-0 top-19 transition-[left] duration-200 ease-out md:top-9.5 ${sidebarOpen ? 'md:left-55' : 'md:left-0'} ${scrollLocked ? 'overflow-hidden' : 'overflow-x-hidden overflow-y-auto'}`}
         style={{ bottom: human ? 26 : 52 }}
       >
         <Intro
@@ -162,29 +163,28 @@ export const Terminal = () => {
         </div>
       )}
 
-      {!human && (
-        <CommandLine
-          open={t.cmdOpen}
-          onOpen={t.openCmd}
-          onClose={t.closeCmd}
-          actions={{
-            goTo: t.goTo,
-            goToPrev: t.goToPrev,
-            openProject: t.openProject,
-            openUrl,
-            openHelp: t.openHelp,
-            exitSession: t.confirmClose,
-            setContactClosed: t.setContactClosed,
-            requestClose: t.requestClose,
-            checkout: t.checkout,
-            theme: t.theme,
-            setTheme: t.setTheme,
-            accent: t.accent,
-            setAccent: t.setAccent,
-            lang: t.lang,
-          }}
-        />
-      )}
+      <CommandLine
+        hidden={human}
+        open={t.cmdOpen}
+        onOpen={t.openCmd}
+        onClose={t.closeCmd}
+        actions={{
+          goTo: t.goTo,
+          goToPrev: t.goToPrev,
+          openProject: t.openProject,
+          openUrl,
+          openHelp: t.openHelp,
+          exitSession: t.confirmClose,
+          setContactClosed: t.setContactClosed,
+          requestClose: t.requestClose,
+          checkout: t.checkout,
+          theme: t.theme,
+          setTheme: t.setTheme,
+          accent: t.accent,
+          setAccent: t.setAccent,
+          lang: t.lang,
+        }}
+      />
 
       <div
         className="crt-overlay"

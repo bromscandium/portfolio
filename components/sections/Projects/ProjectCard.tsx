@@ -1,5 +1,6 @@
 import { Heading } from '@/components/common/Typography';
 import { useHuman, useStrings } from '@/hooks/useStrings';
+import { SEPARATOR } from '@/lib/config';
 import type { Project } from '@/lib/data';
 import { projectPath } from '@/lib/helpers';
 import { ProjectCover } from './ProjectCover';
@@ -57,7 +58,7 @@ export const ProjectCard = ({ project, hovering, forceOrange, dashSec, onEnter, 
       </div>
       <div className="flex items-baseline justify-between gap-2.5 px-4 py-3.5">
         <Heading variant="card">{project.title}</Heading>
-        <span className="truncate text-[10px] text-ghost">{project.technologies.slice(0, 2).join(' · ')}</span>
+        <span className="truncate text-[10px] text-ghost">{project.technologies.slice(0, 2).join(` ${SEPARATOR} `)}</span>
       </div>
     </div>
   );

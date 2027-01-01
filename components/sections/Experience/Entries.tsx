@@ -1,13 +1,11 @@
 import { Body, Heading } from '@/components/common/Typography';
 import { useHuman, useStrings } from '@/hooks/useStrings';
-import { prUrl } from '@/lib/config';
+import { prUrl, SEPARATOR } from '@/lib/config';
 import { portfolio } from '@/lib/data';
 import type { Education, Hackathon, Job, ProjectLink } from '@/lib/types';
 import { useTerminal } from '@/store/terminal';
-import { useState } from 'react';
 
 const Point = ({ text }: { text: string }) => {
-  const [open, setOpen] = useState(false);
   const i = text.indexOf(': ');
   if (i <= 0) {
     return (
@@ -18,21 +16,20 @@ const Point = ({ text }: { text: string }) => {
     );
   }
 
-  const toggle = () => setOpen((was) => !was);
-  const height = open ? 'max-h-80' : 'max-h-[1.6em] group-hover:max-h-80';
-  const fade = open ? 'opacity-100' : 'opacity-0 group-hover:opacity-100';
-
   return (
-    <div className="group cursor-pointer" onClick={toggle}>
+    <div className="group">
       <Body as="div" className="flex gap-3 !leading-[1.6]">
-        <span className="text-fg-9 transition-colors group-hover:text-orange">│</span>
-        <span className={`block overflow-hidden transition-[max-height] duration-300 ease-out ${height}`}>
-          <span className="font-semibold text-fg-2">{text.slice(0, i)}</span>
-          <span className={`transition-opacity duration-300 ease-out ${fade}`}>
-            <span className="font-semibold text-fg-2">: </span>
-            {text.slice(i + 2)}
-          </span>
-        </span>
+        <span className="text-fg-9 transition-colors duration-300 group-hover:text-orange">│</span>
+        <div className="min-w-0 flex-1">
+          <div className="font-semibold text-fg-2">{text.slice(0, i)}</div>
+          <div className="grid grid-rows-[0fr] transition-[grid-template-rows] delay-150 duration-200 ease-out group-hover:grid-rows-[1fr] group-hover:delay-0">
+            <div className="overflow-hidden">
+              <div className="pt-0.5 opacity-0 transition-opacity delay-0 duration-150 ease-out group-hover:opacity-100 group-hover:delay-200 group-hover:duration-200">
+                {text.slice(i + 2)}
+              </div>
+            </div>
+          </div>
+        </div>
       </Body>
     </div>
   );
@@ -158,7 +155,7 @@ export const HackRow = ({ item }: { item: Hackathon }) => (
         {item.win && <span className="rounded-badge bg-orange px-1.75 py-0.5 text-[9px] font-bold tracking-[2px] text-on-orange">WINNER</span>}
       </div>
       <div className="mt-0.75 text-[12px] text-fg-5">
-        <span className="text-orange">{item.project}</span> · {item.role}
+        <span className="text-orange">{item.project}</span> {SEPARATOR} {item.role}
       </div>
     </div>
     <span className="whitespace-nowrap text-[12px] text-fg-6">{item.place}</span>
