@@ -1,7 +1,6 @@
 import type { Combo } from '@/lib/i18n';
 import { ALL_COMBOS } from '@/store/constants';
 import { useEffect, useRef } from 'react';
-import { BsLogo } from '../BsLogo';
 import { Tab } from './Tab';
 
 interface Props {
@@ -60,10 +59,7 @@ export const TabBar = ({
   }, [plusOpen, setPlusOpen]);
 
   return (
-    <div className="fixed inset-x-0 top-0 z-[200] flex h-9.5 items-stretch border-b border-bg bg-panel-5">
-      <div className="flex shrink-0 select-none items-center pl-3.5 pr-3" title="bromscandium">
-        <BsLogo height={18} />
-      </div>
+    <div className="fixed inset-x-0 top-0 z-[200] flex h-9.5 items-stretch border-b border-bg bg-panel-5 pl-2">
       {tabsOpen.map((t) => (
         <Tab
           key={t}
@@ -109,12 +105,12 @@ export const TabBar = ({
             </svg>
           </button>
           {plusOpen && (
-            <div className="absolute left-0 top-9 z-[700] flex min-w-47.5 flex-col rounded-card border border-line-5 bg-panel-6 p-1.5 shadow-[0_14px_40px_rgba(0,0,0,.6)]">
+            <div className="absolute left-0 top-9 z-[700] flex min-w-60 flex-col rounded-card border border-line-5 bg-panel-6 p-1.5 shadow-[0_14px_40px_rgba(0,0,0,.6)]">
               {plusItems.map((c) => (
                 <button
                   key={c}
                   onClick={() => onOpenCombo(c)}
-                  className="flex cursor-pointer items-center justify-between gap-4 rounded-btn border-none bg-transparent px-3 py-2.25 text-left font-mono text-[12px] text-fg-1 transition-colors hover:bg-line-3 hover:text-orange"
+                  className="flex cursor-pointer items-center justify-between gap-4 whitespace-nowrap rounded-btn border-none bg-transparent px-3 py-2.25 text-left font-mono text-[12px] text-fg-1 transition-colors hover:bg-line-3 hover:text-orange"
                 >
                   <span>+ {shortLabelFor(c)}</span>
                   <span className="text-[10px] text-fg-6">⌥{ALL_COMBOS.indexOf(c) + 1}</span>

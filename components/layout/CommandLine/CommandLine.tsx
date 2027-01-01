@@ -1,6 +1,6 @@
 import { useCommandLine } from '@/hooks/useCommandLine';
 import { displayPwd, type CmdContext } from '@/lib/commands';
-import { SHELL, TERMINAL_ROOT } from '@/lib/config';
+import { SHELL } from '@/lib/config';
 import { useTerminal } from '@/store/terminal';
 import { useEffect, useRef, useState } from 'react';
 import { CommandRow } from './CommandRow';
@@ -8,15 +8,16 @@ import { PathLine } from './PathLine';
 import { TreeView } from './TreeView';
 
 interface Props {
+  hidden?: boolean;
   open: boolean;
   onOpen: () => void;
   onClose: () => void;
   actions: Omit<CmdContext, 'clear' | 'close' | 'pwd' | 'setPwd'>;
 }
 
-export const CommandLine = ({ open, onOpen, onClose, actions }: Props) => {
+export const CommandLine = ({ hidden = false, open, onOpen, onClose, actions }: Props) => {
   const { rows, input, onInputChange, height, inputRef, bodyRef, suggestion, menu, treeOpen, closeTree, busy, onKeyDown, startResize, pwd } = useCommandLine(
-    open,
+    open && !hidden,
     onClose,
     actions,
   );
@@ -35,7 +36,7 @@ export const CommandLine = ({ open, onOpen, onClose, actions }: Props) => {
   };
 
   useEffect(() => {
-    if (!open) return;
+    if (!open || hidden) return;
     const onKey = (e: KeyboardEvent) => {
       const st = useTerminal.getState();
       if (st.matrixOn) return; // cmatrix owns the keyboard
@@ -50,25 +51,29 @@ export const CommandLine = ({ open, onOpen, onClose, actions }: Props) => {
     window.addEventListener('keydown', onKey, true);
     return () => window.removeEventListener('keydown', onKey, true);
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [open, treeOpen]);
+  }, [open, hidden, treeOpen]);
 
   if (!open) {
     return (
       <button
         onClick={onOpen}
-        className="fixed inset-x-0 bottom-6.5 z-[150] flex h-6.5 w-full cursor-pointer items-center gap-2 border-t border-line-0 bg-panel-0 px-4 text-left font-mono text-[11px] text-fg-6 transition-colors hover:text-orange"
+        aria-hidden={hidden || undefined}
+        className={`fixed inset-x-0 bottom-6.5 z-[150] flex h-6.5 w-full cursor-pointer items-center gap-2 border-t border-line-0 bg-panel-0 px-4 text-left font-mono text-[11px] text-fg-6 transition-colors hover:text-orange ${hidden ? 'pointer-events-none invisible' : ''}`}
       >
         <span className="text-orange">❯</span>
         <span>open terminal</span>
-        <span className="ml-auto text-fg-8">` or click</span>
       </button>
     );
   }
 
   return (
     <div
-      className="fixed inset-x-0 bottom-6.5 z-[150] flex flex-col border-t border-line-4 bg-bg"
-      style={{ height, animation: closing ? 'termOut .22s ease-in forwards' : 'termIn .26s ease-out' }}
+      aria-hidden={hidden || undefined}
+      className={`fixed inset-x-0 bottom-6.5 z-[150] flex flex-col border-t border-line-4 bg-bg ${hidden ? 'pointer-events-none invisible' : ''}`}
+      style={{
+        height,
+        animation: closing ? 'termOut .22s ease-in forwards' : 'termIn .26s ease-out',
+      }}
     >
       <div
         onPointerDown={startResize}
@@ -81,7 +86,7 @@ export const CommandLine = ({ open, onOpen, onClose, actions }: Props) => {
           className="cursor-pointer transition-colors hover:text-orange"
           title="click to close"
         >
-          {SHELL} — {TERMINAL_ROOT}
+          {SHELL}
         </span>
         <span className="mx-auto text-fg-9">⠿ drag to resize</span>
         <button

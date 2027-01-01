@@ -1,9 +1,8 @@
 import type { Counter } from '../types';
-import { PROJECT_COUNT } from './projectCount';
+import { PUBLIC_PROJECT_COUNT } from './projectCount';
 
 export const counters: Counter[] = [
   { n: '4+', key: 'years' },
-  { n: String(PROJECT_COUNT), key: 'projects' },
-  { n: '10+', key: 'hackathons' },
+  { n: String(PUBLIC_PROJECT_COUNT), key: 'projects' },
   { n: '1.5k+', key: 'contributions' },
 ];

@@ -1,8 +1,9 @@
 import { CommandHeader } from '@/components/common/CommandHeader';
 import { Section } from '@/components/common/Section';
 import { useStrings } from '@/hooks/useStrings';
+import { SEPARATOR } from '@/lib/config';
 import { type Category, type Project } from '@/lib/data';
-import { byCategory, fuzzy } from '@/lib/helpers';
+import { fuzzy } from '@/lib/helpers';
 import type { Ref } from 'react';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { ProjectCard } from './ProjectCard';
@@ -25,20 +26,16 @@ interface Props {
 
 const PAGE = 9;
 
-const catCount = (key: Category | 'all'): number => byCategory(key).length;
-
-const FilterChip = ({ label, count, active, onClick }: { label: string; count: number; active: boolean; onClick: () => void }) => (
+const FilterChip = ({ label, active, onClick }: { label: string; active: boolean; onClick: () => void }) => (
   <button
     onClick={onClick}
-    className="cursor-pointer rounded-btn border font-mono text-[12px] transition-colors hover:border-orange hover:!text-orange"
-    style={{
-      padding: '7px 14px',
-      background: active ? 'var(--color-orange)' : 'transparent',
-      borderColor: active ? 'var(--color-orange)' : 'var(--color-line-5)',
-      color: active ? 'var(--color-on-orange)' : 'var(--color-fg-4)',
-    }}
+    className={`cursor-pointer rounded-btn border px-3.5 py-1.75 font-mono text-[12px] transition-colors ${
+      active
+        ? 'border-orange bg-orange text-on-orange hover:border-orange-dark hover:bg-orange-dark'
+        : 'border-line-5 bg-transparent text-fg-4 hover:border-orange hover:text-orange'
+    }`}
   >
-    {label} <span className="opacity-[.55]">({count})</span>
+    {label}
   </button>
 );
 
@@ -98,7 +95,6 @@ export const Projects = ({ ref, projects, cat, onCat, hoverId, expandedId, onEnt
     <Section ref={ref} label="Projects">
       <div className="mb-7.5 flex flex-wrap items-baseline justify-between gap-3.5">
         <CommandHeader command="ls ~/projects" args=" --group-directories-first" heading={strings.hWork} />
-        <span className="text-[12px] text-fg-7">{strings.projCount(filtered.length)}</span>
       </div>
       {searchOpen && (
         <div className="mb-6 flex items-center gap-2 rounded-btn border border-orange/40 bg-panel-0 px-3.5 py-2.5">
@@ -111,7 +107,7 @@ export const Projects = ({ ref, projects, cat, onCat, hoverId, expandedId, onEnt
               setSel(0);
             }}
             onKeyDown={onSearchKey}
-            placeholder="fuzzy search — name, tech, category · ↑↓ enter"
+            placeholder={`fuzzy search ${SEPARATOR} name, tech, category ${SEPARATOR} ↑↓ enter`}
             className="min-w-0 flex-1 border-none bg-transparent font-mono text-[13px] text-fg outline-none placeholder:text-fg-6"
             spellCheck={false}
             autoComplete="off"
@@ -126,13 +122,7 @@ export const Projects = ({ ref, projects, cat, onCat, hoverId, expandedId, onEnt
       )}
       <div className="mb-8 flex flex-wrap gap-2.5">
         {strings.catLabels.map((c) => (
-          <FilterChip
-            key={c.key}
-            label={c.label}
-            count={catCount(c.key as Category | 'all')}
-            active={cat === c.key}
-            onClick={() => onCat(c.key as Category | 'all')}
-          />
+          <FilterChip key={c.key} label={c.label} active={cat === c.key} onClick={() => onCat(c.key as Category | 'all')} />
         ))}
       </div>
       <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">

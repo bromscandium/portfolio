@@ -33,6 +33,8 @@ export const ProjectModal = ({ project, closing, onClose }: Props) => {
   const path = strings.modalPath(project.title, slugify(project.title));
   const stop = (e: React.MouseEvent) => e.stopPropagation();
 
+  const hasImage = Boolean(project.image);
+
   return (
     <div
       onClick={onClose}
@@ -41,7 +43,9 @@ export const ProjectModal = ({ project, closing, onClose }: Props) => {
     >
       <div
         onClick={stop}
-        className="max-h-[90vh] w-full max-w-245 overflow-y-auto rounded-modal border border-orange/50 bg-panel-1 shadow-[0_30px_80px_rgba(0,0,0,.7)]"
+        className={`max-h-[90vh] w-full overflow-y-auto rounded-modal border border-orange/50 bg-panel-1 shadow-[0_30px_80px_rgba(0,0,0,.7)] ${
+          hasImage ? 'max-w-245' : 'max-w-170'
+        }`}
         style={{ animation: closing ? 'none' : 'modalPop .22s ease-out forwards', willChange: 'transform, opacity' }}
       >
         <div className="sticky top-0 flex items-center gap-2 border-b border-line-3 bg-panel-6 px-4 py-3">
@@ -53,12 +57,14 @@ export const ProjectModal = ({ project, closing, onClose }: Props) => {
             ✕
           </button>
         </div>
-        <div className="grid grid-cols-1 gap-8.5 p-7 md:grid-cols-[minmax(240px,460px)_minmax(280px,1fr)]">
-          <div className="self-start overflow-hidden rounded-card border border-line-4">
-            <ProjectCover project={project} width={460} height={288} />
-          </div>
+        <div className={hasImage ? 'grid grid-cols-1 gap-8.5 p-7 md:grid-cols-[minmax(240px,460px)_minmax(280px,1fr)]' : 'p-7'}>
+          {hasImage && (
+            <div className="self-start overflow-hidden rounded-card border border-line-4">
+              <ProjectCover project={project} width={460} height={288} />
+            </div>
+          )}
           <div className="min-w-0">
-            <div className="flex flex-wrap items-baseline gap-3.5">
+            <div className="flex flex-col gap-1.5">
               <Heading variant="modal">{project.title}</Heading>
               <span className="text-[10px] uppercase tracking-[2px] text-orange/80">{strings.catBadge[project.category]}</span>
             </div>

@@ -6,12 +6,12 @@
   "pr": 10,
   "en": {
     "role": "Looking for a job",
-    "loc": "Prague · Remote",
-    "summary": "I left my last job purely because I want to try something different and keep growing. The company is good and could have given me that, but something new matters more to me."
+    "loc": "Prague | Remote",
+    "summary": "Open to Forward Deployed Engineer, Solutions Engineer, and Full-Stack / Applied AI roles. Looking for a product team where I can own customer problems and ship production Python and TypeScript systems end-to-end."
   },
   "uk": {
     "role": "Шукаю роботу",
-    "loc": "Прага · Remote",
-    "summary": "Пішов з останньої роботи суто тому, що хочеться спробувати щось інше й розвиватися. Компанія хороша і могла це дати, проте щось нове для мене важливіше."
+    "loc": "Прага | Remote",
+    "summary": "Відкритий до ролей Forward Deployed Engineer, Solutions Engineer та Full-Stack / Applied AI. Шукаю продуктову команду, де можна брати відповідальність за клієнтські задачі й доводити Python/TypeScript-рішення до продакшену."
   }
 }

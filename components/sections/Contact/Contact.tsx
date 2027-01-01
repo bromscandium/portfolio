@@ -2,11 +2,10 @@ import { CommandHeader } from '@/components/common/CommandHeader';
 import { Icon } from '@/components/common/Icon';
 import { Heading } from '@/components/common/Typography';
 import { useHuman, useStrings } from '@/hooks/useStrings';
-import { LINKS } from '@/lib/config';
+import { LINKS, SEPARATOR } from '@/lib/config';
 import { contacts } from '@/lib/data';
 import type { ContactLink } from '@/lib/types';
 import type { Ref } from 'react';
-import { HireCheck } from './HireCheck';
 
 interface Props {
   ref?: Ref<HTMLElement>;
@@ -57,27 +56,24 @@ export const Contact = ({ ref, closed, onCopyEmail }: Props) => {
           </div>
         ) : (
           <>
-            <div className="grid gap-12 xl:grid-cols-2 xl:items-stretch">
-              <div className="flex flex-col items-start">
-                <CommandHeader command="contact --open" heading={strings.hContact} className="mb-2" />
-                <div className="mb-10 text-[13px] text-green">{strings.contactNote}</div>
-                <Heading variant="stroke" className="m-0 mb-9">
-                  LET&apos;S TALK
-                </Heading>
-                <a
-                  href={`mailto:${EMAIL}`}
-                  onClick={copyEmail}
-                  className="cursor-pointer self-start border-b border-line-6 pb-2 text-[clamp(17px,2.2vw,26px)] text-fg transition-all duration-300 hover:border-orange hover:!text-orange"
-                >
-                  {EMAIL}
-                </a>
-                <div className="mt-12 flex gap-5">
-                  {contacts.map((c) => (
-                    <ContactButton key={c.icon} link={c} />
-                  ))}
-                </div>
+            <div className="flex flex-col items-start">
+              <CommandHeader command="contact --open" heading={strings.hContact} className="mb-2" />
+              <div className="mb-10 text-[13px] text-green">{strings.contactNote}</div>
+              <Heading variant="stroke" className="m-0 mb-9">
+                LET&apos;S TALK
+              </Heading>
+              <a
+                href={`mailto:${EMAIL}`}
+                onClick={copyEmail}
+                className="cursor-pointer self-start border-b border-line-6 pb-2 text-[clamp(17px,2.2vw,26px)] text-fg transition-all duration-300 hover:border-orange hover:!text-orange"
+              >
+                {EMAIL}
+              </a>
+              <div className="mt-12 flex gap-5">
+                {contacts.map((c) => (
+                  <ContactButton key={c.icon} link={c} />
+                ))}
               </div>
-              <HireCheck />
             </div>
           </>
         )}
@@ -86,11 +82,10 @@ export const Contact = ({ ref, closed, onCopyEmail }: Props) => {
         {!human && (
           <>
             <span className="text-orange">❯ </span>
-            <span>exit 0&nbsp;&nbsp;·&nbsp;&nbsp;</span>
+            <span>exit 0&nbsp;&nbsp;{SEPARATOR}&nbsp;&nbsp;</span>
           </>
         )}
-        <span>© 2026 Yaroslav Yeromenko</span>
-        <span>&nbsp;&nbsp;·&nbsp;&nbsp;{strings.lastUpdated(process.env.NEXT_PUBLIC_BUILD_TIME ?? '')}</span>
+        <span>{strings.lastUpdated(process.env.NEXT_PUBLIC_BUILD_TIME ?? '')}</span>
       </div>
     </section>
   );

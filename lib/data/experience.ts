@@ -13,12 +13,12 @@ export const experience: Job[] = [
   {
     hash: 'f8ad40e',
     period: 'May 2025 — Present',
-    org: 'Self-employed & Open Source',
+    org: 'Independent & Open Source',
     orgLink: 'https://github.com/bromscandium',
     projects: [23],
     links: [
       { label: 'BromiumJS', href: 'https://github.com/bromscandium/bromiumjs' },
-      { label: 'LLM engine', href: 'https://github.com/bromscandium/jan-diddy-llm' },
+      { label: 'LLM engine', href: 'https://github.com/bromscandium/gemma-qlora-rag' },
     ],
   },
   {
