@@ -51,6 +51,8 @@ export const skillMap: SkillRegion[] = [
       { name: 'RAG', y: 1 },
       { name: 'QLoRA fine-tuning', y: 1 },
       { name: 'Ollama', y: 1 },
+      { name: 'Claude Code', y: 1 },
+      { name: 'Antigravity', y: 1 },
     ],
   },
   {

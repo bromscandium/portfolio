@@ -362,6 +362,9 @@ describe('easter eggs', () => {
     }
     expect(run('ping -c 4 localhost')).not.toContain(WARN);
   });
+  test('no hex codes', () => {
+    expect(run('hex')).toContain('No hex colors found :(');
+  });
 });
 
 // ─────────────────────────────────────────────── ctf flag hunt

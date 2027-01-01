@@ -40,12 +40,15 @@ export const createSessionSlice: StateCreator<TerminalState, [], [], SessionSlic
   restore: () => {
     try {
       const m = readLS(STORAGE_KEYS.mode);
+
       const l = readLS(STORAGE_KEYS.lang);
       const savedLang: Lang = l === 'uk' || l === 'en' ? l : 'en';
       if (readLS(STORAGE_KEYS.crt) === '1') set({ crtOn: true });
       const th = readLS(STORAGE_KEYS.theme);
+      if (readLS(STORAGE_KEYS.theme) == null) writeLS(STORAGE_KEYS.theme, 'dark');
       if (isTheme(th)) set({ theme: th });
       const ac = readLS(STORAGE_KEYS.accent);
+      if (readLS(STORAGE_KEYS.accent) == null) writeLS(STORAGE_KEYS.accent, 'default');
       if (isAccent(ac)) set({ accent: ac });
       const attempts = Number(readLS(STORAGE_KEYS.hireAttempts) || 0);
       if (attempts > 0) set({ hireAttempts: attempts, baited: true });
